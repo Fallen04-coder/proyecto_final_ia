@@ -132,12 +132,25 @@ def _entrenar_arbol():
 _ARBOL, ORIGEN_DATOS = _entrenar_arbol()
 
 
+UMBRAL_MEDIO = 0.33
+UMBRAL_ALTO = 0.66
+
+
+def _clasificar_nivel(probabilidad: float) -> str:
+    """Convierte la probabilidad de riesgo en un nivel: Bajo, Medio o Alto."""
+    if probabilidad < UMBRAL_MEDIO:
+        return "Bajo"
+    if probabilidad < UMBRAL_ALTO:
+        return "Medio"
+    return "Alto"
+
+
 def predecir_riesgo(paciente: Dict) -> Dict:
     fila = pd.DataFrame([[paciente[c] for c in FEATURES]], columns=FEATURES)
     clase = int(_ARBOL.predict(fila)[0])
     prob = float(_ARBOL.predict_proba(fila)[0][list(_ARBOL.classes_).index(1)])
     prob = round(prob, 2)
-    nivel = "Bajo" if prob < 0.33 else "Medio" if prob < 0.66 else "Alto"
+    nivel = _clasificar_nivel(prob)
     texto = ("Riesgo de Afección Cardiaca Detectado" if clase == 1
              else "Sin Riesgo de Afección Cardiaca Detectado")
     return {
