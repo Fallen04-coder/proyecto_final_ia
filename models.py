@@ -1,7 +1,7 @@
 """Esquemas de validación Pydantic (Request / Response) de la API."""
 from typing import List
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 # ---------------------------------------------------------------- Genético
@@ -12,6 +12,14 @@ class GeneticoRequest(BaseModel):
     max_generaciones: int = Field(..., gt=1, le=1000)
     prob_cruce: float = Field(..., ge=0.0, le=1.0)
     prob_mutacion: float = Field(..., ge=0.0, le=0.5)
+    
+    @field_validator("mensaje_oculto")
+    @classmethod
+    def mensaje_no_vacio(cls, valor: str) -> str:
+        """Rechaza mensajes formados solo por espacios."""
+        if not valor.strip():
+            raise ValueError("El mensaje oculto no puede contener solo espacios")
+        return valor
 
     model_config = {
         "json_schema_extra": {
