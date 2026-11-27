@@ -94,6 +94,6 @@ curl -X POST http://localhost:8000/genetico -H "Content-Type: application/json" 
 
 | Integrante | Responsabilidad |
 |---|---|
-| _(nombre 1)_ | Repositorio, `main.py`, integración y pruebas en Swagger |
-| _(nombre 2)_ | `models.py`, endpoint y lógica del Algoritmo Genético |
-| _(nombre 3)_ | Árbol de Decisión, K-Means y `README.md` |
+| _(Karla)_ | Repositorio, `main.py`, integración y pruebas en Swagger |
+| _(David)_ | `models.py`, endpoint y lógica del Algoritmo Genético |
+| _(Jazareth)_ | Árbol de Decisión, K-Means y `README.md` |
