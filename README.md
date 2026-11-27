@@ -2,7 +2,7 @@
 
 Proyecto final de **Fundamentos de Inteligencia Artificial** — División de Tecnologías de la Información, UTP.
 
-**Integrantes:** _(nombre 1)_, _(nombre 2)_, _(nombre 3)_
+**Integrantes:** _(Karla)_, _(David)_, _(Jazareth)_
 
 ## Descripción técnica
 
